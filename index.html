@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rohit Khilare | Data Analyst</title>
+<meta name="description" content="Rohit Khilare — Data Analyst with 4+ years across SaaS, Fortune 200, and government. SQL, Python, Power BI, predictive modeling.">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#050510;--bg2:#0d0d1a;
+  --accent:#6c63ff;--accent2:#00d4ff;--accent3:#ff6b6b;
+  --text:#e8e8f0;--muted:#888899;
+  --card:rgba(255,255,255,0.04);--border:rgba(255,255,255,0.08);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;overflow-x:hidden}
+@media(hover:hover) and (pointer:fine){body.cc-on,body.cc-on a{cursor:none}}
+@media not all and (hover:hover) and (pointer:fine){#cdot,#cring{display:none}}
+
+/* ── LOADER ── */
+#loader{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;transition:opacity .8s ease,visibility .8s ease}
+#loader.out{opacity:0;visibility:hidden}
+.l-text{font-size:.85rem;letter-spacing:.3em;text-transform:uppercase;color:var(--accent2);animation:lp 1.4s ease-in-out infinite}
+@keyframes lp{0%,100%{opacity:.3}50%{opacity:1}}
+.l-rings{position:relative;width:80px;height:80px;display:flex;align-items:center;justify-content:center}
+.l-ring{position:absolute;border-radius:50%;border:2px solid transparent}
+.l-ring.a{width:80px;height:80px;border-top-color:var(--accent2);animation:spin 1.4s linear infinite reverse}
+.l-ring.b{width:58px;height:58px;border-top-color:var(--accent);animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── CURSOR ── */
+#cdot{width:8px;height:8px;background:var(--accent2);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);box-shadow:0 0 10px var(--accent2),0 0 22px var(--accent2);transition:transform .05s}
+#cring{width:36px;height:36px;border:2px solid rgba(108,99,255,.6);border-radius:50%;position:fixed;pointer-events:none;z-index:9997;transform:translate(-50%,-50%);transition:width .2s,height .2s,border-color .2s;box-shadow:0 0 8px rgba(108,99,255,.3)}
+
+/* ── CANVAS ── */
+#pc{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.1rem 2.5rem;display:flex;justify-content:space-between;align-items:center;background:rgba(5,5,16,.75);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{font-size:1.3rem;font-weight:900;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.85rem;letter-spacing:.06em;transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+.nav-links a:hover{color:var(--text)}
+.nav-links a:hover::after{width:100%}
+
+/* ── MAIN WRAPPER ── */
+main{position:relative;z-index:1}
+section{padding:6rem 2rem;max-width:1200px;margin:0 auto}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:flex;align-items:center;padding-top:5rem;max-width:100%;padding-left:5rem;padding-right:5rem}
+.hero-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;width:100%}
+.hero-tag{display:inline-block;padding:.35rem 1rem;background:rgba(108,99,255,.12);border:1px solid rgba(108,99,255,.3);border-radius:100px;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:1.4rem;animation:fid .8s ease .4s both}
+.hero-name{font-size:clamp(2.8rem,6vw,5rem);font-weight:900;line-height:1.1;margin-bottom:.5rem;background:linear-gradient(135deg,#fff 0%,var(--accent2) 35%,var(--accent) 65%,#ff6b6b 100%);background-size:300% 300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 4s ease infinite,fiu .8s ease .6s both}
+@keyframes shimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.hero-title{font-size:clamp(.95rem,2vw,1.2rem);color:var(--accent2);margin-bottom:1.4rem;letter-spacing:.04em;animation:fiu .8s ease .8s both}
+.hero-desc{color:var(--muted);line-height:1.85;font-size:.98rem;max-width:500px;margin-bottom:2.4rem;animation:fiu .8s ease 1s both}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;animation:fiu .8s ease 1.2s both}
+.btn-p{padding:.85rem 2rem;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:8px;color:#fff;font-size:.92rem;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 20px rgba(108,99,255,.4)}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(108,99,255,.65)}
+.btn-s{padding:.85rem 2rem;background:transparent;border:1px solid rgba(255,255,255,.18);border-radius:8px;color:var(--text);font-size:.92rem;text-decoration:none;transition:border-color .2s,background .2s}
+.btn-s:hover{border-color:var(--accent2);background:rgba(0,212,255,.07)}
+@keyframes fid{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:none}}
+@keyframes fiu{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes fir{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+
+/* ── 3D CARD ── */
+.hero-right{display:flex;align-items:center;justify-content:center;animation:fir 1s ease 1s both}
+.card-wrap{perspective:1000px;width:300px;height:390px}
+.card3d{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:cardFloat 8s ease-in-out infinite;border-radius:24px;transition:box-shadow .2s}
+@keyframes cardFloat{
+  0%,100%{transform:rotateY(-12deg) rotateX(4deg) translateY(0)}
+  25%{transform:rotateY(0deg) rotateX(2deg) translateY(-18px)}
+  50%{transform:rotateY(12deg) rotateX(-3deg) translateY(-24px)}
+  75%{transform:rotateY(4deg) rotateX(5deg) translateY(-10px)}
+}
+.card-face{position:absolute;inset:0;background:linear-gradient(135deg,rgba(108,99,255,.14),rgba(0,212,255,.08));border:1px solid rgba(255,255,255,.11);border-radius:24px;backdrop-filter:blur(20px);padding:2.2rem 1.8rem;display:flex;flex-direction:column;align-items:center;gap:1.3rem;box-shadow:0 20px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.1);overflow:hidden}
+.card-face::before{content:'';position:absolute;inset:-1px;border-radius:24px;background:linear-gradient(135deg,var(--accent),transparent 40%,var(--accent2),transparent);background-size:300% 300%;animation:cborder 4s ease infinite;z-index:-1;opacity:.45}
+@keyframes cborder{0%{background-position:0% 0%}50%{background-position:100% 100%}100%{background-position:0% 0%}}
+
+/* ── AVATAR + RIPPLES ── */
+.av-wrap{position:relative;width:100px;height:100px;flex-shrink:0}
+.av{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:900;color:#fff;position:relative;z-index:3;box-shadow:0 0 28px rgba(108,99,255,.6),0 0 56px rgba(108,99,255,.28);animation:avpulse 2.2s ease-in-out infinite}
+@keyframes avpulse{0%,100%{box-shadow:0 0 28px rgba(108,99,255,.6),0 0 56px rgba(108,99,255,.3)}50%{box-shadow:0 0 40px rgba(0,212,255,.7),0 0 80px rgba(0,212,255,.38)}}
+.rip{position:absolute;top:50%;left:50%;border-radius:50%;transform:translate(-50%,-50%) scale(0);animation:ripX 2.8s ease-out infinite}
+.rip:nth-child(1){width:122px;height:122px;border:2px solid rgba(108,99,255,.65);animation-delay:0s}
+.rip:nth-child(2){width:152px;height:152px;border:2px solid rgba(0,212,255,.4);animation-delay:.75s}
+.rip:nth-child(3){width:182px;height:182px;border:2px solid rgba(255,107,107,.3);animation-delay:1.5s}
+@keyframes ripX{0%{transform:translate(-50%,-50%) scale(0);opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+
+.cname{font-size:1.2rem;font-weight:800;text-align:center;background:linear-gradient(135deg,#fff,var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.crole{font-size:.75rem;color:var(--muted);text-align:center;letter-spacing:.04em}
+.cstats{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;width:100%}
+.cstat{text-align:center;padding:.55rem .25rem;background:rgba(255,255,255,.05);border-radius:10px;border:1px solid rgba(255,255,255,.07)}
+.cnum{font-size:1rem;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.clbl{font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.cloc{font-size:.75rem;color:var(--muted)}
+
+/* ── MARQUEE ── */
+.mq{padding:1.6rem 0;overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:rgba(255,255,255,.02);position:relative;z-index:1}
+.mq-track{display:flex;gap:2.5rem;animation:mqs 35s linear infinite;width:max-content}
+@keyframes mqs{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.mq-item{display:flex;align-items:center;gap:.6rem;white-space:nowrap;color:var(--muted);font-size:.85rem;font-weight:500;padding:.45rem 1.3rem;border:1px solid var(--border);border-radius:100px;background:var(--card)}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--accent);display:inline-block}
+
+/* ── SECTION HEADER ── */
+.sh{text-align:center;margin-bottom:3.5rem}
+.stag{display:inline-block;padding:.3rem .9rem;background:rgba(108,99,255,.1);border:1px solid rgba(108,99,255,.2);border-radius:100px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:.9rem}
+.stitle{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:800;background:linear-gradient(135deg,#fff,var(--muted));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+/* ── SCROLL REVEAL ── */
+.rv{opacity:0;transition:opacity .7s ease,transform .7s ease}
+.rv.fu{transform:translateY(50px)}
+.rv.sl{transform:translateX(-50px)}
+.rv.sr{transform:translateX(50px)}
+.rv.on{opacity:1;transform:none}
+
+/* ── EXPERIENCE ── */
+.xline{position:relative;padding-left:2rem}
+.xline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--accent),var(--accent2),transparent);border-radius:1px}
+.xi{position:relative;padding:0 0 2.8rem 3rem}
+.xi::before{content:'';position:absolute;left:-5px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--bg);box-shadow:0 0 12px var(--accent)}
+.xcard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.7rem;transition:border-color .3s,transform .3s,box-shadow .3s;position:relative;overflow:hidden}
+.xcard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+.xcard:hover::before{transform:scaleX(1)}
+.xcard:hover{border-color:rgba(108,99,255,.3);transform:translateX(4px);box-shadow:0 8px 40px rgba(108,99,255,.18)}
+.xhd{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.5rem;margin-bottom:.35rem}
+.xco{font-size:1.05rem;font-weight:700;color:var(--text)}
+.xbadge{padding:.2rem .65rem;background:rgba(108,99,255,.13);border:1px solid rgba(108,99,255,.28);border-radius:100px;font-size:.68rem;color:var(--accent);white-space:nowrap}
+.xrole{color:var(--accent2);font-size:.9rem;margin-bottom:.35rem}
+.xper{color:var(--muted);font-size:.78rem;margin-bottom:.9rem}
+.xul{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.xul li{color:var(--muted);font-size:.87rem;line-height:1.65;padding-left:1.2rem;position:relative}
+.xul li::before{content:'▸';position:absolute;left:0;color:var(--accent)}
+
+/* ── PROJECTS ── */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:2rem}
+.pcard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
+.pcard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));background-size:200%;animation:gslide 3s ease infinite;opacity:0;transition:opacity .3s}
+@keyframes gslide{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.pcard:hover::before{opacity:1}
+.pcard:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(108,99,255,.22);border-color:rgba(108,99,255,.28)}
+.pico{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,rgba(108,99,255,.28),rgba(0,212,255,.18));display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1.1rem;border:1px solid rgba(108,99,255,.28)}
+.ptitle{font-size:1.05rem;font-weight:700;margin-bottom:.35rem;color:var(--text)}
+.ptype{font-size:.72rem;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.9rem}
+.pdesc{color:var(--muted);font-size:.88rem;line-height:1.7;margin-bottom:1.3rem}
+.ptags{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.3rem}
+.ptag{padding:.22rem .65rem;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:100px;font-size:.7rem;color:var(--muted)}
+.plink{color:var(--accent2);text-decoration:none;font-size:.83rem;font-weight:600;display:inline-flex;align-items:center;gap:.4rem;transition:gap .2s}
+.plink:hover{gap:.85rem}
+.plink::after{content:'→'}
+
+/* ── SKILLS ── */
+#skills{background:linear-gradient(180deg,transparent,rgba(108,99,255,.025),transparent)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:3rem}
+.scat h3{font-size:.8rem;font-weight:700;color:var(--accent2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:1.4rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)}
+.sbar{margin-bottom:1.15rem}
+.sbarlbl{display:flex;justify-content:space-between;margin-bottom:.45rem;font-size:.85rem;color:var(--muted)}
+.sbarlbl span:last-child{color:var(--accent);font-weight:700}
+.strack{height:6px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden}
+.sfill{height:100%;width:0%;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width 1.3s cubic-bezier(.25,.46,.45,.94);box-shadow:0 0 8px rgba(108,99,255,.5)}
+.tbadges{display:flex;flex-wrap:wrap;gap:.55rem}
+.tb{padding:.38rem .9rem;background:var(--card);border:1px solid var(--border);border-radius:100px;font-size:.78rem;color:var(--muted);transition:border-color .3s,color .3s,background .3s}
+.tb:hover{border-color:var(--accent);color:var(--accent);background:rgba(108,99,255,.1)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-top:2.5rem}
+.cc{padding:1.2rem;background:var(--card);border:1px solid var(--border);border-radius:12px;text-align:center;transition:border-color .3s,transform .3s}
+.cc:hover{border-color:rgba(0,212,255,.35);transform:translateY(-3px)}
+.ccico{font-size:1.7rem;margin-bottom:.4rem}
+.ccname{font-size:.82rem;color:var(--text);font-weight:600;margin-bottom:.25rem}
+.ccorg{font-size:.72rem;color:var(--muted)}
+
+/* ── EDUCATION ── */
+.egrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:2rem}
+.ecard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
+.ecard:hover{transform:translateY(-4px);border-color:rgba(108,99,255,.28);box-shadow:0 12px 40px rgba(108,99,255,.18)}
+.ecard::after{content:'';position:absolute;top:-50%;right:-50%;width:100%;height:100%;background:radial-gradient(circle,rgba(108,99,255,.07) 0%,transparent 60%);pointer-events:none}
+.eico{font-size:1.9rem;margin-bottom:.9rem}
+.eschool{font-size:1.05rem;font-weight:700;margin-bottom:.3rem}
+.edeg{color:var(--accent2);font-size:.88rem;margin-bottom:.5rem}
+.emeta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.45rem;margin-top:1rem}
+.eper,.egpa{font-size:.78rem;color:var(--muted);padding:.28rem .75rem;background:rgba(255,255,255,.04);border-radius:100px;border:1px solid var(--border)}
+.egpa{color:var(--accent);border-color:rgba(108,99,255,.2)}
+
+/* ── CONTACT ── */
+#contact{text-align:center}
+.crip-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center;width:200px;height:200px;margin:0 auto 2.5rem}
+.crip{position:absolute;border-radius:50%;animation:cripX 3s ease-out infinite}
+.crip:nth-child(1){width:78px;height:78px;border:2px solid rgba(108,99,255,.32);animation-delay:0s}
+.crip:nth-child(2){width:128px;height:128px;border:2px solid rgba(0,212,255,.22);animation-delay:.85s}
+.crip:nth-child(3){width:178px;height:178px;border:2px solid rgba(255,107,107,.15);animation-delay:1.7s}
+@keyframes cripX{0%{transform:scale(.75);opacity:1}100%{transform:scale(1.2);opacity:0}}
+.cico{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:1.4rem;position:relative;z-index:2;box-shadow:0 0 30px rgba(108,99,255,.5)}
+.cdesc{color:var(--muted);max-width:480px;margin:0 auto 2.2rem;line-height:1.85;font-size:.97rem}
+.clinks{display:flex;justify-content:center;gap:1.2rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.clink{display:flex;max-width:100%;word-break:break-all;align-items:center;gap:.55rem;padding:.75rem 1.4rem;background:var(--card);border:1px solid var(--border);border-radius:12px;color:var(--muted);text-decoration:none;font-size:.87rem;transition:all .3s}
+.clink:hover{border-color:var(--accent);color:var(--accent);background:rgba(108,99,255,.09);transform:translateY(-2px)}
+
+/* ── FOOTER ── */
+footer{text-align:center;padding:2rem;border-top:1px solid var(--border);color:var(--muted);font-size:.82rem;position:relative;z-index:1}
+
+
+/* ── CASE STUDY ── */
+.xsub{color:var(--accent);font-size:.78rem;font-weight:500}
+.xul b{color:var(--text);font-weight:600}
+.cs-lede{color:var(--muted);max-width:680px;margin:1rem auto 0;line-height:1.75;font-size:.95rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:1.5rem}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.3rem 1.2rem}
+.kv{font-size:2rem;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-variant-numeric:tabular-nums}
+.kl{color:var(--text);font-size:.82rem;line-height:1.5;margin-top:.3rem}
+.kl small{color:var(--muted);font-size:.74rem}
+.cs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:1.5rem;margin-top:1.5rem}
+.cs-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.6rem;min-width:0}
+.cs-card h3{font-size:.98rem;font-weight:700;margin-bottom:.6rem}
+.cs-card p{color:var(--muted);font-size:.87rem;line-height:1.7}
+.cs-card code{font-size:.8rem;background:rgba(255,255,255,.06);padding:.08rem .35rem;border-radius:4px;color:var(--accent2)}
+.muted{color:var(--muted);font-weight:400;font-size:.8rem}
+.note{margin-top:.9rem;font-size:.8rem!important}
+.note b{color:var(--text)}
+.ct{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.84rem;font-variant-numeric:tabular-nums}
+.ct th{text-align:left;color:var(--muted);font-weight:500;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;padding:.5rem .6rem;border-bottom:1px solid var(--border)}
+.ct td{padding:.55rem .6rem;border-bottom:1px solid rgba(255,255,255,.04);color:var(--text)}
+.ct td:first-child{color:var(--muted)}
+.ct td.bad{color:#ff8a8a;font-weight:700}.ct td.good{color:#5ee6a8;font-weight:700}
+.ct.wide td:first-child{color:var(--text);font-family:ui-monospace,Menlo,monospace;font-size:.8rem}
+.ct.wide td:nth-child(n+3){color:var(--muted)}
+.rs{display:inline-block;padding:.1rem .5rem;border-radius:100px;background:rgba(255,107,107,.15);color:#ff8a8a;font-weight:700}
+.tscroll{overflow-x:auto}
+.ct.wide{min-width:560px}
+.hist{display:flex;align-items:flex-end;gap:.45rem;height:190px;margin-top:1rem;padding-top:1.2rem}
+.hc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.hcb{width:100%;height:var(--h);background:rgba(108,99,255,.55);border-radius:4px 4px 0 0;min-height:3px}
+.hc.hot .hcb{background:linear-gradient(180deg,#ff6b6b,rgba(255,107,107,.55))}
+.hcv{font-size:.7rem;color:var(--text);margin-bottom:.25rem;font-variant-numeric:tabular-nums}
+.hcl{font-size:.6rem;color:var(--muted);margin-top:.35rem;white-space:nowrap}
+.hbars{margin-top:1rem;display:flex;flex-direction:column;gap:.6rem}
+.hb{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr 2.2rem;align-items:center;gap:.7rem;font-size:.78rem}
+.hbl{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbt{height:8px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden}
+.hbf{height:100%;width:var(--w);background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:4px}
+.hbv{text-align:right;color:var(--text);font-variant-numeric:tabular-nums}
+@media(max-width:560px){.hcl{font-size:.5rem;transform:rotate(-40deg);transform-origin:top center;margin-top:.6rem}.hist{height:210px}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}html{scroll-behavior:auto}#pc{display:none}.rv{opacity:1;transform:none}}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:3px;border-radius:6px}
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  #hero{padding:5rem 1.5rem 3rem}
+  .hero-inner{grid-template-columns:1fr;gap:2.5rem;text-align:center}
+  .hero-right{order:-1}
+  .hero-desc{margin:0 auto 2rem}
+  .hero-btns{justify-content:center}
+  .card-wrap{width:260px;height:330px}
+  .nav-links{display:none}
+  section{padding:4rem 1.5rem}
+  .xline{padding-left:1.5rem}
+  .xhd{flex-direction:column}
+  .pgrid{grid-template-columns:1fr}
+  .clinks{flex-direction:column;align-items:center}
+}
+@media(max-width:480px){.hero-name{font-size:2.3rem}.card-wrap{width:230px;height:295px}}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="l-text">Initializing Portfolio</div>
+  <div class="l-rings">
+    <div class="l-ring a"></div>
+    <div class="l-ring b"></div>
+  </div>
+</div>
+
+<!-- CURSOR -->
+<div id="cdot"></div>
+<div id="cring"></div>
+
+<!-- PARTICLE CANVAS -->
+<canvas id="pc"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">RK</div>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#case-study">Case Study</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-tag">Open to Opportunities</div>
+      <h1 class="hero-name">Rohit Khilare</h1>
+      <div class="hero-title">Data Analyst &nbsp;·&nbsp; BizOps &nbsp;·&nbsp; Jersey City, NJ</div>
+      <p class="hero-desc">4+ years across SaaS, Fortune 200, and government environments, delivering revenue recovery, retention modeling, and cloud cost reduction with SQL, Python, and Power BI. I build validated predictive models and translate their output into costed operational decisions.</p>
+      <div class="hero-btns">
+        <a href="#case-study" class="btn-p">See Featured Case Study</a>
+        <a href="#contact" class="btn-s">Get In Touch</a>
+      </div>
+    </div>
+
+    <!-- 3D CARD with avatar + ripple rings -->
+    <div class="hero-right">
+      <div class="card-wrap">
+        <div class="card3d" id="card3d">
+          <div class="card-face">
+            <div class="av-wrap">
+              <div class="rip"></div>
+              <div class="rip"></div>
+              <div class="rip"></div>
+              <div class="av">RK</div>
+            </div>
+            <div class="cname">Rohit Khilare</div>
+            <div class="crole">Data Analytics · BizOps · ML</div>
+            <div class="cstats">
+              <div class="cstat"><div class="cnum">4+</div><div class="clbl">Yrs Exp</div></div>
+              <div class="cstat"><div class="cnum">$10M</div><div class="clbl">Recovered</div></div>
+              <div class="cstat"><div class="cnum">650+</div><div class="clbl">Accounts</div></div>
+            </div>
+            <div class="cloc">📍 Jersey City, NJ, USA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq">
+  <div class="mq-track" id="mqTrack">
+    <div class="mq-item"><span class="dot"></span>Bosphorus Enterprises</div>
+    <div class="mq-item"><span class="dot"></span>NYC Public Schools (DOE-DSF)</div>
+    <div class="mq-item"><span class="dot"></span>Dollar General (Fortune 200)</div>
+    <div class="mq-item"><span class="dot"></span>Compliancetrack Pvt Ltd</div>
+    <div class="mq-item"><span class="dot"></span>Stevens Institute of Technology</div>
+    <div class="mq-item"><span class="dot"></span>Power BI · DAX</div>
+    <div class="mq-item"><span class="dot"></span>SQL · Python</div>
+    <div class="mq-item"><span class="dot"></span>LightGBM · SHAP</div>
+    <div class="mq-item"><span class="dot"></span>Star Schema Modeling</div>
+    <div class="mq-item"><span class="dot"></span>BigQuery · PostgreSQL</div>
+    <div class="mq-item"><span class="dot"></span>Tableau · Looker</div>
+    <div class="mq-item"><span class="dot"></span>Azure · Apptio · FinOps</div>
+    <div class="mq-item"><span class="dot"></span>Salesforce · HubSpot</div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sh rv fu">
+    <div class="stag">Career</div>
+    <h2 class="stitle">Work Experience</h2>
+  </div>
+  <div class="xline">
+
+    <div class="xi rv sr">
+      <div class="xcard">
+        <div class="xhd">
+          <div class="xco">Bosphorus Enterprises <span class="xsub">(Cricket Wireless Authorized Retailer)</span></div>
+          <div class="xbadge">Coraopolis, PA · Remote</div>
+        </div>
+        <div class="xrole">Data Analyst</div>
+        <div class="xper">May 2026 – Present</div>
+        <ul class="xul">
+          <li>Perform materials requirements analysis across device, accessory, and SIM inventory, building demand and replenishment reporting in Excel, Power BI, and PowerPoint for operations leadership.</li>
+          <li>Built Power BI dashboards on a dimensional model using DAX, role-playing date dimensions, and semi-additive inventory logic to report accurate period-end stock positions.</li>
+          <li>Automated recurring SQL and Power Query extracts, replacing manual reporting cycles and standardizing weekly business performance reviews.</li>
+          <li>Apply Python EDA and predictive modeling to surface inventory risk and demand patterns; validate requirements with cross-functional stakeholders.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="xi rv sl">
+      <div class="xcard">
+        <div class="xhd">
+          <div class="xco">NYC Public Schools (DOE-DSF) <span class="xsub">· contract via Bosie Tech Inc.</span></div>
+          <div class="xbadge">Long Island City, NY</div>
+        </div>
+        <div class="xrole">Data Analyst – Business &amp; Compliance Operations</div>
+        <div class="xper">September 2025 – April 2026</div>
+        <ul class="xul">
+          <li>Established the standard Friday review packet for NYC senior leadership: weekly project-visibility reports and clearance memos consolidating Velocity, SharePoint Lists, and Excel data.</li>
+          <li>Cut ticket resolution time and eliminated recurring site-audit flags by root-causing bottlenecks and reworking the vendor requisition intake workflow.</li>
+          <li>Surfaced recurring failure points stalling site audits by analyzing 100+ monthly tickets across 10+ vendor partners in Excel and Power Apps.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="xi rv sr">
+      <div class="xcard">
+        <div class="xhd">
+          <div class="xco">Dollar General Corporation <span class="xsub">(Fortune 200)</span></div>
+          <div class="xbadge">Goodlettsville, TN</div>
+        </div>
+        <div class="xrole">IT Business Planning Intern – Finance and Operations</div>
+        <div class="xper">May 2024 – July 2024</div>
+        <ul class="xul">
+          <li>Replaced <b>4 hours of daily manual reconciliation</b> by automating TCO reporting and building Power BI dashboards on SQL queries tracking ~<b>$2M of Azure spend</b>.</li>
+          <li>Cut contract-request turnaround by <b>2 days</b> through Python (Pandas) analysis of ~200 monthly requests.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="xi rv sl">
+      <div class="xcard">
+        <div class="xhd">
+          <div class="xco">Compliancetrack Pvt Ltd <span class="xsub">(B2B SaaS Startup)</span></div>
+          <div class="xbadge">Mumbai, India</div>
+        </div>
+        <div class="xrole">Business Development Analyst (Data &amp; Sales Operations)</div>
+        <div class="xper">March 2020 – July 2023</div>
+        <ul class="xul">
+          <li>Recovered a <b>$10M billing variance</b> across 650+ compliance contracts by writing SQL to cross-validate payment records across three internal systems, eliminating revenue leakage on renewals.</li>
+          <li>Reduced churn cost ~<b>$240K</b> and improved retention ~<b>22% YoY</b> with a Python renewal-risk scoring model across 150+ accounts, surfaced in Power BI dashboards adopted for QBRs.</li>
+          <li>Saved ~<b>20 hours/week</b> of manual review and added ~<b>$36K incremental ARR</b> via SQL pipelines and Power BI dashboards tracking compliance status across 650+ accounts.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CASE STUDY -->
+<section id="case-study">
+  <div class="sh rv fu">
+    <div class="stag">Featured Case Study</div>
+    <h2 class="stitle">Materials Shortage Risk Platform</h2>
+    <p class="cs-lede">Which materials look fine today and won't in two weeks — and what should the buyer do about each one? An MRP netting engine, a LightGBM stockout classifier, and a Power BI + Excel delivery layer for a three-plant manufacturer.</p>
+  </div>
+
+  <div class="kpis rv fu">
+    <div class="kpi"><div class="kv">0.315</div><div class="kl">PR-AUC on chronological holdout<br><small>vs 0.008 random · 0.027 best heuristic</small></div></div>
+    <div class="kpi"><div class="kv">12×</div><div class="kl">lift over best rule-based heuristic<br><small>42× over random</small></div></div>
+    <div class="kpi"><div class="kv">0.48</div><div class="kl">Precision@25<br><small>~12 of a planner's top 25 genuinely breach</small></div></div>
+    <div class="kpi"><div class="kv">−77%</div><div class="kl">false expedite spend<br><small>$162.8K → $37.8K</small></div></div>
+  </div>
+
+  <div class="cs-grid">
+    <div class="cs-card rv sl">
+      <h3>1 · Four suppliers drive shortage exposure</h3>
+      <p>OTIF computed from 7,461 PO lines over 18 months, not taken from a master-data field.</p>
+      <table class="ct">
+        <thead><tr><th></th><th>Watchlist (4)</th><th>Other 36</th></tr></thead>
+        <tbody>
+          <tr><td>OTIF, first 9 mo</td><td>14.7%</td><td>37.7%</td></tr>
+          <tr><td>OTIF, last 9 mo</td><td class="bad">5.1%</td><td>37.9%</td></tr>
+          <tr><td>Mean days late</td><td class="bad">9.0</td><td>1.2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cs-card rv sr">
+      <h3>2 · Dynamic safety stock — up to a point</h3>
+      <p>Service-level buffer <code>Z·σ·√(LT<sub>P90</sub>/7)</code> vs a flat two-week policy, 95 A/B materials.</p>
+      <table class="ct">
+        <thead><tr><th></th><th>Static</th><th>Dynamic</th></tr></thead>
+        <tbody>
+          <tr><td>Projected breaches</td><td>27</td><td class="good">17</td></tr>
+          <tr><td>Shortage exposure</td><td>$1.31M</td><td class="good">$1.19M</td></tr>
+          <tr><td>Watchlist breaching</td><td>4 of 11</td><td class="good">1 of 11</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Holding cost rises ~$91K per 0.1 of multiplier while avoided stockouts save ~$26K — a 95% policy only pays if a stockout costs ≥ <b>9× unit value</b>. That threshold is an operations decision; the model makes it explicit.</p>
+    </div>
+  </div>
+
+  <div class="cs-grid">
+    <div class="cs-card rv sl">
+      <h3>Current risk-score distribution <span class="muted">· 400 materials</span></h3>
+      <div class="hist" role="img" aria-label="Histogram of risk scores: 343 materials score 0.1 to 0.2, 29 score 0.5 or above"><div class="hc"><span class="hcv">343</span><div class="hcb" style="--h:100.0%"></div><span class="hcl">0.1–0.2</span></div><div class="hc"><span class="hcv">18</span><div class="hcb" style="--h:22.9%"></div><span class="hcl">0.2–0.3</span></div><div class="hc"><span class="hcv">7</span><div class="hcb" style="--h:14.3%"></div><span class="hcl">0.3–0.4</span></div><div class="hc"><span class="hcv">3</span><div class="hcb" style="--h:9.4%"></div><span class="hcl">0.4–0.5</span></div><div class="hc hot"><span class="hcv">5</span><div class="hcb" style="--h:12.1%"></div><span class="hcl">0.5–0.6</span></div><div class="hc hot"><span class="hcv">4</span><div class="hcb" style="--h:10.8%"></div><span class="hcl">0.6–0.7</span></div><div class="hc hot"><span class="hcv">5</span><div class="hcb" style="--h:12.1%"></div><span class="hcl">0.7–0.8</span></div><div class="hc hot"><span class="hcv">15</span><div class="hcb" style="--h:20.9%"></div><span class="hcl">0.8–0.9</span></div></div>
+      <p class="note">Most materials sit at baseline risk; a tail of <b>29 materials ≥ 0.5</b> is the planner's worklist. Bar height is square-root scaled so the tail stays visible.</p>
+    </div>
+    <div class="cs-card rv sr">
+      <h3>Primary SHAP driver <span class="muted">· per material</span></h3>
+      <div class="hbars"><div class="hb"><span class="hbl">Buffer thin vs lead-time demand</span><div class="hbt"><div class="hbf" style="--w:100.0%"></div></div><span class="hbv">143</span></div><div class="hb"><span class="hbl">Weeks of cover running thin</span><div class="hbt"><div class="hbf" style="--w:56.6%"></div></div><span class="hbv">81</span></div><div class="hb"><span class="hbl">Demand variability class</span><div class="hbt"><div class="hbf" style="--w:31.5%"></div></div><span class="hbv">45</span></div><div class="hb"><span class="hbl">No scheduled receipt inside lead time</span><div class="hbt"><div class="hbf" style="--w:25.9%"></div></div><span class="hbv">37</span></div><div class="hb"><span class="hbl">On-hand trending down (4w)</span><div class="hbt"><div class="hbf" style="--w:18.2%"></div></div><span class="hbv">26</span></div><div class="hb"><span class="hbl">On-hand below typical level</span><div class="hbt"><div class="hbf" style="--w:15.4%"></div></div><span class="hbv">22</span></div></div>
+      <p class="note">Every flagged item carries its own top-two drivers into the Power BI table and Excel exception list.</p>
+    </div>
+  </div>
+
+  <div class="cs-card rv fu" style="margin-top:1.5rem">
+    <h3>Highest-risk materials this scoring run</h3>
+    <div class="tscroll">
+      <table class="ct wide">
+        <thead><tr><th>Material</th><th>Risk</th><th>Driver 1</th><th>Driver 2</th></tr></thead>
+        <tbody><tr><td>MAT-10103</td><td><span class="rs">0.867</span></td><td>Weeks of cover running thin</td><td>Recently breached safety stock</td></tr><tr><td>MAT-10040</td><td><span class="rs">0.867</span></td><td>Weeks of cover running thin</td><td>Recently breached safety stock</td></tr><tr><td>MAT-10062</td><td><span class="rs">0.865</span></td><td>Weeks of cover running thin</td><td>Recently breached safety stock</td></tr><tr><td>MAT-10078</td><td><span class="rs">0.862</span></td><td>Weeks of cover running thin</td><td>Recently breached safety stock</td></tr><tr><td>MAT-10388</td><td><span class="rs">0.861</span></td><td>Weeks of cover running thin</td><td>On-hand below typical level</td></tr><tr><td>MAT-10142</td><td><span class="rs">0.861</span></td><td>Weeks of cover running thin</td><td>On-hand below typical level</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="cs-card rv fu" style="margin-top:1.5rem">
+    <h3>The judgment call that mattered</h3>
+    <p>The first model scored <b>0.932 PR-AUC</b> — but a naive "already below safety stock" rule hit 0.836, and one history feature carried 3× the gain of anything else. It was relearning autocorrelation, not predicting. I rescoped to materials currently <i>above</i> safety stock, which dropped the headline to 0.315 but made the model genuinely forward-looking: <code>weeks_of_cover</code> took over at 54% of gain. Leakage controls: as-of joins on actual receipt date, chronological split, current breach flag excluded.</p>
+    <div class="ptags" style="margin-top:1.1rem">
+      <span class="ptag">Python</span><span class="ptag">LightGBM</span><span class="ptag">SHAP</span><span class="ptag">Power BI · DAX</span><span class="ptag">Star schema</span><span class="ptag">Excel LET / Data Tables</span><span class="ptag">Power Query</span>
+    </div>
+    <p class="note" style="margin-top:1rem">Data is synthetic, generated with realistic supplier drift, seasonality, and ABC/XYZ profiles; the method and findings are real.</p>
+    <a href="https://github.com/RohitK160497" target="_blank" rel="noopener" class="plink">View on GitHub</a>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sh rv fu">
+    <div class="stag">Portfolio</div>
+    <h2 class="stitle">More Projects</h2>
+  </div>
+  <div class="pgrid">
+
+    <div class="pcard rv sl">
+      <div class="pico">📊</div>
+      <div class="ptitle">Customer Onboarding Optimization &amp; Revenue Forecast</div>
+      <div class="ptype">SaaS BizOps Project</div>
+      <p class="pdesc">Modelled a SaaS onboarding funnel for 200 simulated clients in Python and SQL to identify conversion drop-offs and churn-risk segments across activation stages. Process improvements increased activation rates by ~24% and reduced median onboarding time by ~1.8 days.</p>
+      <div class="ptags">
+        <span class="ptag">Python</span>
+        <span class="ptag">SQL</span>
+        <span class="ptag">Funnel Analysis</span>
+        <span class="ptag">Churn Modeling</span>
+        <span class="ptag">SaaS</span>
+      </div>
+      <a href="https://github.com/RohitK160497/Customer-Onboarding-Process-Optimization-Revenue-Impact-Forecast" target="_blank" rel="noopener" class="plink">View on GitHub</a>
+    </div>
+
+    <div class="pcard rv sr">
+      <div class="pico">📦</div>
+      <div class="ptitle">Retail Inventory Stockouts &amp; Overstock Dashboard</div>
+      <div class="ptype">Retail Analytics Project</div>
+      <p class="pdesc">Built a 90-day SARIMAX demand forecast and Streamlit tracking dashboard that flagged ~60% of potential stockout triggers across SKU categories, surfacing ~$300K in projected overstock carrying-cost exposure.</p>
+      <div class="ptags">
+        <span class="ptag">Python</span>
+        <span class="ptag">SARIMAX</span>
+        <span class="ptag">Streamlit</span>
+        <span class="ptag">Forecasting</span>
+        <span class="ptag">Retail Analytics</span>
+      </div>
+      <a href="https://github.com/RohitK160497/Retail-inventory-stockouts-overstock" target="_blank" rel="noopener" class="plink">View on GitHub</a>
+    </div>
+
+    <div class="pcard rv sl">
+      <div class="pico">💎</div>
+      <div class="ptitle">Customer Lifetime Value (CLV) Optimization</div>
+      <div class="ptype">SaaS / CRM Analytics</div>
+      <p class="pdesc">Modeled and optimized customer lifetime value across segments to identify high-value cohorts, improve retention targeting, and maximize revenue per account.</p>
+      <div class="ptags"><span class="ptag">Python</span><span class="ptag">CLV Modeling</span><span class="ptag">Segmentation</span><span class="ptag">Retention</span></div>
+      <a href="https://github.com/RohitK160497/Customer-Lifetime-Value-CLV-Optimization" target="_blank" rel="noopener" class="plink">View on GitHub</a>
+    </div>
+
+    <div class="pcard rv sr">
+      <div class="pico">📉</div>
+      <div class="ptitle">S&amp;P 500 vs Amazon Equity Price Correlation</div>
+      <div class="ptype">Financial Analytics</div>
+      <p class="pdesc">Analyzed the statistical correlation between S&P 500 index movements and Amazon (AMZN) equity price trends, surfacing macro-market relationships and volatility patterns.</p>
+      <div class="ptags"><span class="ptag">Python</span><span class="ptag">Finance</span><span class="ptag">Correlation</span><span class="ptag">Equity Analysis</span></div>
+      <a href="https://github.com/RohitK160497/Correlation-Between-S-P-500-and-Amazon-AMZN-Equity-Price" target="_blank" rel="noopener" class="plink">View on GitHub</a>
+    </div>
+
+    <div class="pcard rv sl">
+      <div class="pico">🛒</div>
+      <div class="ptitle">Walmart Sales Forecasting 2024</div>
+      <div class="ptype">Retail Forecasting</div>
+      <p class="pdesc">Built a machine learning–driven sales forecast for Walmart stores, incorporating seasonality, holidays, and store-level factors to predict weekly revenue with high accuracy.</p>
+      <div class="ptags"><span class="ptag">Python</span><span class="ptag">ML</span><span class="ptag">Time Series</span><span class="ptag">Retail</span></div>
+      <a href="https://github.com/RohitK160497/Wallmart-Sales-Forecasting-for-year-2024" target="_blank" rel="noopener" class="plink">View on GitHub</a>
+    </div>
+
+    <div class="pcard rv sr">
+      <div class="pico">🔮</div>
+      <div class="ptitle">Weekly Sales Prediction using ML</div>
+      <div class="ptype">Predictive Analytics</div>
+      <p class="pdesc">Developed and compared multiple ML models (regression, ensemble methods) to predict weekly sales volumes, evaluating performance via RMSE and MAE across validation sets.</p>
+      <div class="ptags"><span class="ptag">Python</span><span class="ptag">Scikit-learn</span><span class="ptag">Regression</span><span class="ptag">Forecasting</span></div>
+      <a href="https://github.com/RohitK160497/Weekly-Sales-Prediction-using-ML" target="_blank" rel="noopener" class="plink">View on GitHub</a>
+    </div>
+
+    <div class="pcard rv sl">
+      <div class="pico">📊</div>
+      <div class="ptitle">Financial Variance Analysis — Actuals vs Budget</div>
+      <div class="ptype">FP&amp;A / Finance</div>
+      <p class="pdesc">Built a structured variance analysis framework comparing actuals against budget across cost centers, flagging over/underspend and surfacing root causes for leadership review.</p>
+      <div class="ptags"><span class="ptag">Excel</span><span class="ptag">Power BI</span><span class="ptag">FP&amp;A</span><span class="ptag">Variance Analysis</span></div>
+      <a href="https://github.com/RohitK160497/Financial-Variance-Analysis-for-Actuals-vs-Budget" target="_blank" rel="noopener" class="plink">View on GitHub</a>
+    </div>
+
+    <div class="pcard rv sr">
+      <div class="pico">📈</div>
+      <div class="ptitle">A Decade of Google Stock Performance</div>
+      <div class="ptype">Financial Analytics</div>
+      <p class="pdesc">Explored 10 years (2015–2024) of Google stock data, analyzing price volatility, volume trends, moving averages, and key market events that shaped GOOGL's trajectory.</p>
+      <div class="ptags"><span class="ptag">Python</span><span class="ptag">Pandas</span><span class="ptag">Data Viz</span><span class="ptag">Stock Analysis</span></div>
+      <a href="https://github.com/RohitK160497/A-Decade-of-Google-Stock-Performance-Price-Volatility-and-Volume-Trends-2015-2024-" target="_blank" rel="noopener" class="plink">View on GitHub</a>
+    </div>
+
+    <div class="pcard rv sl">
+      <div class="pico">🎮</div>
+      <div class="ptitle">Games Feedback Analysis</div>
+      <div class="ptype">Sentiment &amp; NLP Analytics</div>
+      <p class="pdesc">Analyzed user feedback and reviews across game titles using Python NLP and Power BI dashboards to surface sentiment trends, common pain points, and satisfaction drivers.</p>
+      <div class="ptags"><span class="ptag">Python</span><span class="ptag">NLP</span><span class="ptag">Power BI</span><span class="ptag">Sentiment</span></div>
+      <a href="https://github.com/RohitK160497/Games-Feedback-Analysis-using-Python-and-Power-BI" target="_blank" rel="noopener" class="plink">View on GitHub</a>
+    </div>
+
+    <div class="pcard rv sr">
+      <div class="pico">🏭</div>
+      <div class="ptitle">Deloitte Global Factory Analytics &amp; Compensation Equity</div>
+      <div class="ptype">HR &amp; Operations Analytics</div>
+      <p class="pdesc">Simulated a Deloitte-style analytics engagement examining factory performance metrics and compensation equity across global workforce segments to flag pay disparities and efficiency gaps.</p>
+      <div class="ptags"><span class="ptag">Python</span><span class="ptag">Excel</span><span class="ptag">HR Analytics</span><span class="ptag">Equity Analysis</span></div>
+      <a href="https://github.com/RohitK160497/Deloitte-Global-Factory-Analytics-Compensation-Equity" target="_blank" rel="noopener" class="plink">View on GitHub</a>
+    </div>
+
+    <div class="pcard rv sl">
+      <div class="pico">🔵</div>
+      <div class="ptitle">Accenture Data Analytics &amp; Visualization</div>
+      <div class="ptype">Consulting Simulation</div>
+      <p class="pdesc">Completed Accenture's job simulation — cleaned and modeled client datasets, identified key content performance trends, and delivered actionable insights through visual storytelling.</p>
+      <div class="ptags"><span class="ptag">Python</span><span class="ptag">Data Cleaning</span><span class="ptag">Visualization</span><span class="ptag">Storytelling</span></div>
+      <a href="https://github.com/RohitK160497/Accenture-Data-Analytics-and-Visualization" target="_blank" rel="noopener" class="plink">View on GitHub</a>
+    </div>
+
+    <div class="pcard rv sr">
+      <div class="pico">🏥</div>
+      <div class="ptitle">CVS Data Modelling &amp; Management</div>
+      <div class="ptype">Healthcare Data</div>
+      <p class="pdesc">Designed and implemented a data model for CVS-style healthcare operations, structuring patient, prescription, and inventory data for efficient querying and reporting.</p>
+      <div class="ptags"><span class="ptag">SQL</span><span class="ptag">Data Modeling</span><span class="ptag">Healthcare</span><span class="ptag">ERD</span></div>
+      <a href="https://github.com/RohitK160497/CVS-Data-Modelling-and-Management" target="_blank" rel="noopener" class="plink">View on GitHub</a>
+    </div>
+
+    <div class="pcard rv sl">
+      <div class="pico">🔗</div>
+      <div class="ptitle">Impact of Consumer Behaviour on Retail Supply Chains</div>
+      <div class="ptype">Systems Dynamics</div>
+      <p class="pdesc">Modeled how shifts in consumer buying behavior propagate through retail supply chains using Vensim system dynamics simulation, highlighting bullwhip-effect risks and inventory policy levers.</p>
+      <div class="ptags"><span class="ptag">Vensim</span><span class="ptag">Systems Dynamics</span><span class="ptag">Supply Chain</span><span class="ptag">Simulation</span></div>
+      <a href="https://github.com/RohitK160497/Impact-of-Consumer-Behaviour-on-Retail-Supply-Chains-usine-Vensim-Model" target="_blank" rel="noopener" class="plink">View on GitHub</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sh rv fu">
+    <div class="stag">Expertise</div>
+    <h2 class="stitle">Skills &amp; Tools</h2>
+  </div>
+  <div class="sgrid">
+
+    <div class="scat rv sl">
+      <h3>Data &amp; Analytics</h3>
+      <div class="sbar"><div class="sbarlbl"><span>Power BI (DAX)</span><span>92%</span></div><div class="strack"><div class="sfill" data-w="92"></div></div></div>
+      <div class="sbar"><div class="sbarlbl"><span>Advanced Excel</span><span>90%</span></div><div class="strack"><div class="sfill" data-w="90"></div></div></div>
+      <div class="sbar"><div class="sbarlbl"><span>SQL</span><span>86%</span></div><div class="strack"><div class="sfill" data-w="86"></div></div></div>
+      <div class="sbar"><div class="sbarlbl"><span>Python (Pandas, NumPy, SHAP)</span><span>80%</span></div><div class="strack"><div class="sfill" data-w="80"></div></div></div>
+      <div class="sbar"><div class="sbarlbl"><span>Predictive Modeling (LightGBM, scikit-learn)</span><span>78%</span></div><div class="strack"><div class="sfill" data-w="78"></div></div></div>
+      <div class="sbar"><div class="sbarlbl"><span>Tableau / Looker</span><span>74%</span></div><div class="strack"><div class="sfill" data-w="74"></div></div></div>
+    </div>
+
+    <div class="scat rv sr">
+      <h3>Business &amp; Operations Analytics</h3>
+      <div class="sbar"><div class="sbarlbl"><span>KPI Tracking &amp; Dashboards</span><span>92%</span></div><div class="strack"><div class="sfill" data-w="92"></div></div></div>
+      <div class="sbar"><div class="sbarlbl"><span>Data Modeling (Star Schema, DAX)</span><span>88%</span></div><div class="strack"><div class="sfill" data-w="88"></div></div></div>
+      <div class="sbar"><div class="sbarlbl"><span>Cohort &amp; Funnel Analysis</span><span>83%</span></div><div class="strack"><div class="sfill" data-w="83"></div></div></div>
+      <div class="sbar"><div class="sbarlbl"><span>Inventory / MRP &amp; Safety Stock</span><span>85%</span></div><div class="strack"><div class="sfill" data-w="85"></div></div></div>
+      <div class="sbar"><div class="sbarlbl"><span>Salesforce / HubSpot</span><span>75%</span></div><div class="strack"><div class="sfill" data-w="75"></div></div></div>
+    </div>
+
+    <div class="scat rv fu">
+      <h3>Platforms &amp; Tools</h3>
+      <div class="tbadges">
+        <span class="tb">BigQuery</span><span class="tb">PostgreSQL</span><span class="tb">Power Query (M)</span>
+        <span class="tb">LightGBM</span><span class="tb">SHAP</span><span class="tb">scikit-learn</span>
+        <span class="tb">Azure</span><span class="tb">Apptio</span><span class="tb">Power Apps</span>
+        <span class="tb">Salesforce</span><span class="tb">HubSpot</span><span class="tb">Workday</span>
+        <span class="tb">SharePoint</span><span class="tb">Smartsheet</span><span class="tb">Velocity</span>
+        <span class="tb">Streamlit</span><span class="tb">SARIMAX</span><span class="tb">Claude · ChatGPT · Gemini</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Certifications -->
+  <div class="rv fu" style="margin-top:4rem">
+    <div class="sh" style="margin-bottom:1.8rem">
+      <div class="stag">Credentials</div>
+      <h2 class="stitle" style="font-size:1.7rem">Certifications</h2>
+    </div>
+    <div class="cgrid">
+      <div class="cc"><div class="ccico">📊</div><div class="ccname">Advanced Power BI</div><div class="ccorg">Microsoft / Udemy</div></div>
+      <div class="cc"><div class="ccico">☁️</div><div class="ccname">FinOps Fundamentals</div><div class="ccorg">FinOps Foundation</div></div>
+      <div class="cc"><div class="ccico">📈</div><div class="ccname">Google Analytics</div><div class="ccorg">Google</div></div>
+      <div class="cc"><div class="ccico">🔁</div><div class="ccname">Agile Foundations</div><div class="ccorg">Certification</div></div>
+      <div class="cc"><div class="ccico">⚙️</div><div class="ccname">Power Apps Essentials</div><div class="ccorg">Microsoft</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="sh rv fu">
+    <div class="stag">Academic</div>
+    <h2 class="stitle">Education</h2>
+  </div>
+  <div class="egrid">
+    <div class="ecard rv sl">
+      <div class="eico">🎓</div>
+      <div class="eschool">Stevens Institute of Technology</div>
+      <div class="edeg">Master of Engineering in Engineering Management<br><small style="color:var(--muted)">Concentration in Business Operations</small></div>
+      <div class="emeta">
+        <span class="eper">Sep 2023 – May 2025</span>
+        <span class="egpa">GPA: 3.75 / 4.0</span>
+      </div>
+    </div>
+    <div class="ecard rv sr">
+      <div class="eico">🏫</div>
+      <div class="eschool">University of Mumbai</div>
+      <div class="edeg">Bachelor of Engineering<br><small style="color:var(--muted)">Electronics &amp; Telecommunication</small></div>
+      <div class="emeta">
+        <span class="eper">Jul 2015 – May 2019</span>
+        <span class="egpa">GPA: 3.57 / 4.0</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sh rv fu">
+    <div class="stag">Let's Talk</div>
+    <h2 class="stitle">Get In Touch</h2>
+  </div>
+  <div class="rv fu">
+    <div class="crip-wrap">
+      <div class="crip"></div>
+      <div class="crip"></div>
+      <div class="crip"></div>
+      <div class="cico">✉️</div>
+    </div>
+  </div>
+  <p class="cdesc rv fu">Open to Data Analyst, BizOps, and Supply Chain / Inventory Analytics roles. Whether you have an opportunity, a question, or just want to connect — my inbox is always open.</p>
+  <div class="clinks rv fu">
+    <a href="mailto:rohitkhilare16497@gmail.com" class="clink"><span>📧</span> rohitkhilare16497@gmail.com</a>
+    <a href="tel:+15519986637" class="clink"><span>📱</span> (551) 998-6637</a>
+    <a href="https://linkedin.com/in/rohitkhilare" target="_blank" rel="noopener" class="clink"><span>💼</span> LinkedIn</a>
+    <a href="https://github.com/RohitK160497" target="_blank" rel="noopener" class="clink"><span>💻</span> GitHub</a>
+  </div>
+</section>
+
+</main>
+
+<footer><p>Designed &amp; built with pure HTML · CSS · JS &nbsp;·&nbsp; Rohit Khilare © 2026</p></footer>
+
+<script>
+/* ── LOADER ── */
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    const l=document.getElementById('loader');
+    l.classList.add('out');
+    setTimeout(()=>l.remove(),900);
+  },700);
+});
+
+/* ── MARQUEE LOOP ── */
+const mqT=document.getElementById('mqTrack');if(mqT)mqT.innerHTML+=mqT.innerHTML;
+
+/* ── CURSOR ── */
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+if(fine)document.body.classList.add('cc-on');
+const dot=document.getElementById('cdot'),ring=document.getElementById('cring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  dot.style.left=mx+'px';dot.style.top=my+'px';
+});
+(function animC(){
+  rx+=(mx-rx)*.12;ry+=(my-ry)*.12;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(animC);
+})();
+document.querySelectorAll('a,button,.pcard,.xcard,.ecard,.cc').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.width='52px';ring.style.height='52px';ring.style.borderColor='rgba(0,212,255,.85)';dot.style.transform='translate(-50%,-50%) scale(1.6)'});
+  el.addEventListener('mouseleave',()=>{ring.style.width='36px';ring.style.height='36px';ring.style.borderColor='rgba(108,99,255,.6)';dot.style.transform='translate(-50%,-50%) scale(1)'});
+});
+
+/* ── PARTICLE CANVAS ── */
+const cv=document.getElementById('pc'),c=cv.getContext('2d');
+let W=cv.width=window.innerWidth,H=cv.height=window.innerHeight;
+const N=85,D=145,parts=[];
+class P{
+  constructor(){this.reset()}
+  reset(){this.x=Math.random()*W;this.y=Math.random()*H;this.vx=(Math.random()-.5)*.55;this.vy=(Math.random()-.5)*.55;this.r=Math.random()*1.8+.8;this.a=Math.random()*.45+.18;this.col=Math.random()>.5?'108,99,255':'0,212,255'}
+  tick(){
+    this.x+=this.vx;this.y+=this.vy;
+    if(this.x<-8)this.x=W+8;if(this.x>W+8)this.x=-8;
+    if(this.y<-8)this.y=H+8;if(this.y>H+8)this.y=-8;
+    // mouse repel
+    const dx=this.x-mx,dy=this.y-my,d=Math.hypot(dx,dy);
+    if(d<90){this.x+=dx/d*1.8;this.y+=dy/d*1.8}
+  }
+  draw(){c.beginPath();c.arc(this.x,this.y,this.r,0,Math.PI*2);c.fillStyle=`rgba(${this.col},${this.a})`;c.fill()}
+}
+for(let i=0;i<N;i++)parts.push(new P());
+(function loop(){
+  c.clearRect(0,0,W,H);
+  for(let i=0;i<N;i++){
+    parts[i].tick();parts[i].draw();
+    for(let j=i+1;j<N;j++){
+      const dx=parts[i].x-parts[j].x,dy=parts[i].y-parts[j].y,d=Math.hypot(dx,dy);
+      if(d<D){c.beginPath();c.moveTo(parts[i].x,parts[i].y);c.lineTo(parts[j].x,parts[j].y);c.strokeStyle=`rgba(108,99,255,${(1-d/D)*.28})`;c.lineWidth=.7;c.stroke()}
+    }
+  }
+  requestAnimationFrame(loop);
+})();
+window.addEventListener('resize',()=>{W=cv.width=window.innerWidth;H=cv.height=window.innerHeight});
+
+/* ── SCROLL REVEAL ── */
+const rvEls=document.querySelectorAll('.rv');
+const rvObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')});
+},{threshold:.13,rootMargin:'0px 0px -40px 0px'});
+rvEls.forEach(el=>rvObs.observe(el));
+
+/* ── SKILL BARS ── */
+const bars=document.querySelectorAll('.sfill');
+const barObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const b=e.target;
+      setTimeout(()=>{b.style.width=b.dataset.w+'%'},200);
+      barObs.unobserve(b);
+    }
+  });
+},{threshold:.5});
+bars.forEach(b=>barObs.observe(b));
+
+/* ── 3D CARD MOUSE TILT ── */
+const card=document.getElementById('card3d');
+const wrap=card?.parentElement;
+if(wrap){
+  wrap.addEventListener('mousemove',e=>{
+    const r=wrap.getBoundingClientRect();
+    const cx=r.left+r.width/2,cy=r.top+r.height/2;
+    const rx2=(e.clientY-cy)/(r.height/2)*-14;
+    const ry2=(e.clientX-cx)/(r.width/2)*14;
+    card.style.animation='none';
+    card.style.transform=`rotateX(${rx2}deg) rotateY(${ry2}deg) translateY(-12px)`;
+    card.style.transition='transform .12s ease';
+    card.style.filter=`drop-shadow(${-ry2*.5}px ${rx2*.5}px 30px rgba(108,99,255,.5))`;
+  });
+  wrap.addEventListener('mouseleave',()=>{
+    card.style.animation='cardFloat 8s ease-in-out infinite';
+    card.style.transform='';card.style.filter='';
+  });
+}
+
+/* ── NAV ACTIVE HIGHLIGHT ── */
+const secEls=document.querySelectorAll('section[id]');
+const navAs=document.querySelectorAll('.nav-links a');
+const navObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      navAs.forEach(a=>{
+        a.style.color='';
+        if(a.getAttribute('href')==='#'+e.target.id)a.style.color='var(--accent2)';
+      });
+    }
+  });
+},{threshold:.4});
+secEls.forEach(s=>navObs.observe(s));
+</script>
+</body>
+</html>
