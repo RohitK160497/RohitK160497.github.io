@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rohit Khilare, data analyst and analytics engineer</title>
+<meta name="description" content="Rohit Khilare builds tested data models, dashboards and metric layers that teams can trust. Data analyst with 4+ years in SaaS, retail and public-sector operations. Jersey City, NJ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3F6F5;
+  --sheet:#FFFFFF;
+  --ink:#16222E;
+  --muted:#556270;
+  --rule:#D3DBDE;
+  --cobalt:#2448C8;
+  --cobalt-soft:#E6ECFB;
+  --verified:#0E7A55;
+  --verified-soft:#E2F2EB;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --body:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
+  --measure:68ch;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{
+  background:var(--paper);
+  color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6;
+  font-variant-numeric:tabular-nums;
+}
+a{color:var(--cobalt);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 2rem}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:.5rem 1rem;z-index:10}
+.skip:focus{left:1rem;top:1rem}
+
+/* header */
+header{background:var(--sheet);border-bottom:1px solid var(--rule)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;padding:1rem 0;flex-wrap:wrap}
+.who{font-family:var(--display);font-weight:700;font-size:1.15rem;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.top nav ul{display:flex;gap:1.5rem;list-style:none;flex-wrap:wrap}
+.top nav a{color:var(--muted);text-decoration:none;font-size:.95rem}
+.top nav a:hover{color:var(--ink)}
+.status{display:inline-flex;align-items:center;gap:.5rem;font-size:.9rem;color:var(--verified);font-weight:500}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--verified)}
+
+/* hero */
+.hero{background:var(--sheet);border-bottom:1px solid var(--rule);padding:4.5rem 0 3.5rem}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,5.4vw,4.4rem);line-height:1.02;letter-spacing:-.035em;max-width:16ch}
+.lede{margin-top:1.4rem;max-width:58ch;color:var(--muted);font-size:1.15rem}
+.lede strong{color:var(--ink);font-weight:600}
+.actions{margin-top:2rem;display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.75rem 1.25rem;border-radius:6px;font-weight:600;font-size:.98rem;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover{background:var(--cobalt);border-color:var(--cobalt)}
+.btn.plain{color:var(--ink);background:transparent}
+.btn.plain:hover{border-color:var(--cobalt);color:var(--cobalt)}
+
+/* pipeline: the one bold element */
+.pipe-intro{margin-top:3.5rem;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.pipe-intro h2{font-family:var(--display);font-size:1.25rem;font-weight:700;letter-spacing:-.01em}
+.pipe-intro p{color:var(--muted);font-size:.95rem}
+.pipeline{margin-top:1.1rem;display:grid;grid-template-columns:repeat(5,1fr);gap:0;list-style:none;position:relative}
+.stage{position:relative}
+.stage+ .stage::before{content:"";position:absolute;left:-1px;top:50%;width:2px;height:0}
+.node{
+  width:100%;height:100%;text-align:left;cursor:pointer;font:inherit;color:inherit;
+  background:var(--paper);border:1.5px solid var(--rule);border-left-width:0;
+  padding:1.1rem 1rem 1.2rem;display:flex;flex-direction:column;gap:.35rem;position:relative;
+}
+.stage:first-child .node{border-left-width:1.5px;border-radius:10px 0 0 10px}
+.stage:last-child .node{border-radius:0 10px 10px 0}
+.stage:not(:last-child) .node::after{
+  content:"";position:absolute;right:-9px;top:50%;width:16px;height:16px;z-index:2;
+  background:var(--paper);border-top:1.5px solid var(--rule);border-right:1.5px solid var(--rule);
+  transform:translateY(-50%) rotate(45deg);
+}
+.node:hover{background:#fff}
+.node[aria-expanded="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.node[aria-expanded="true"]::after{background:var(--ink);border-color:var(--ink)}
+.node .step{font-size:.85rem;color:var(--muted)}
+.node[aria-expanded="true"] .step{color:#B8C4D0}
+.node .name{font-family:var(--display);font-weight:700;font-size:1.12rem;line-height:1.2;letter-spacing:-.01em}
+.node .proof{margin-top:auto;padding-top:.6rem;display:flex;align-items:center;gap:.4rem;font-size:.9rem;font-weight:600;color:var(--verified)}
+.node .proof::before{content:"";width:14px;height:14px;flex:none;border-radius:50%;background:var(--verified) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/10px no-repeat}
+.node[aria-expanded="true"] .proof{color:#7DDBB5}
+.detail{margin-top:0;border:1.5px solid var(--ink);border-top:0;border-radius:0 0 10px 10px;background:#fff;padding:1.4rem 1.5rem;display:none}
+.detail.open{display:block}
+.detail h3{font-family:var(--display);font-size:1.15rem;font-weight:700;margin-bottom:.4rem}
+.detail p{max-width:var(--measure);color:var(--muted)}
+.detail ul{margin-top:.7rem;padding-left:1.1rem;max-width:var(--measure)}
+.detail li{margin-bottom:.3rem}
+.detail .go{display:inline-block;margin-top:.8rem;font-weight:600}
+
+/* sections */
+section{padding:4.5rem 0}
+section+section{border-top:1px solid var(--rule)}
+.sec-head{display:grid;grid-template-columns:220px 1fr;gap:2rem;align-items:start}
+.sec-head h2{font-family:var(--display);font-size:1.6rem;font-weight:800;letter-spacing:-.02em;line-height:1.15;position:sticky;top:1.5rem}
+.body{max-width:760px}
+.body > p{max-width:var(--measure)}
+
+/* flagship */
+.flag h3{font-family:var(--display);font-size:clamp(1.6rem,3vw,2.1rem);font-weight:800;letter-spacing:-.025em;line-height:1.1}
+.flag .sub{color:var(--muted);margin-top:.5rem;max-width:var(--measure)}
+.shot{margin-top:1.6rem;border:1.5px solid var(--rule);border-radius:10px;overflow:hidden;background:#fff}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{font-size:.9rem;color:var(--muted);padding:.7rem 1rem;border-top:1px solid var(--rule)}
+.findings{margin-top:2rem;display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+.finding{padding:1rem 1.2rem 0 0}
+.finding + .finding{padding-left:1.2rem;border-left:1px solid var(--rule)}
+.finding .fig{font-family:var(--display);font-size:2.1rem;font-weight:800;letter-spacing:-.03em;line-height:1}
+.finding p{font-size:.95rem;color:var(--muted);margin-top:.5rem}
+.links{margin-top:1.8rem;display:flex;gap:1.5rem;flex-wrap:wrap;font-weight:600}
+
+/* experience timeline: a real sequence */
+.jobs{list-style:none;border-left:2px solid var(--rule);padding-left:1.6rem}
+.job{position:relative;padding-bottom:2.4rem}
+.job:last-child{padding-bottom:0}
+.job::before{content:"";position:absolute;left:calc(-1.6rem - 7px);top:.45rem;width:12px;height:12px;border-radius:50%;background:var(--sheet);border:2px solid var(--ink)}
+.job .when{font-size:.9rem;color:var(--muted)}
+.job h3{font-family:var(--display);font-size:1.2rem;font-weight:700;letter-spacing:-.01em;margin-top:.15rem}
+.job .org{color:var(--muted)}
+.job ul{margin-top:.6rem;padding-left:1.1rem;max-width:var(--measure)}
+.job li{margin-bottom:.35rem}
+
+/* more projects: a plain index, not cards */
+.index{list-style:none;border-top:2px solid var(--ink)}
+.index li{display:grid;grid-template-columns:1fr auto;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--rule)}
+.index h3{font-size:1.05rem;font-weight:600}
+.index p{color:var(--muted);font-size:.95rem;max-width:60ch;margin-top:.15rem}
+.index .tools{font-size:.88rem;color:var(--muted);text-align:right;white-space:nowrap}
+.index a{text-decoration:none;color:var(--ink)}
+.index a:hover h3{color:var(--cobalt);text-decoration:underline}
+
+/* skills: grouped, tied to evidence */
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:1.8rem 2.4rem}
+.skills h3{font-size:1rem;font-weight:600;margin-bottom:.35rem}
+.skills p{color:var(--muted);font-size:.97rem}
+
+.edu{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem}
+.edu h3{font-size:1.05rem;font-weight:600}
+.edu p{color:var(--muted);font-size:.97rem}
+.certs{margin-top:1.8rem;color:var(--muted)}
+.certs strong{color:var(--ink);font-weight:600}
+
+/* contact */
+.contact{background:var(--ink);color:#fff;border-top:0}
+.contact .sec-head h2{color:#fff}
+.contact p{color:#C9D3DD;max-width:var(--measure)}
+.contact a{color:#fff}
+.contact .actions .btn{border-color:#fff}
+.contact .btn.primary{background:#fff;color:var(--ink)}
+.contact .btn.primary:hover{background:var(--cobalt-soft)}
+.contact .btn.plain{color:#fff}
+footer{background:var(--ink);color:#8B99A8;font-size:.88rem;padding:0 0 2rem}
+
+@media (max-width:900px){
+  .pipeline{grid-template-columns:1fr}
+  .node,.stage:first-child .node,.stage:last-child .node{border-left-width:1.5px;border-top-width:0;border-radius:0}
+  .stage:first-child .node{border-top-width:1.5px;border-radius:10px 10px 0 0}
+  .stage:not(:last-child) .node::after{right:auto;left:1.4rem;top:auto;bottom:-9px;transform:rotate(135deg)}
+  .detail{border-radius:0 0 10px 10px}
+  .sec-head{grid-template-columns:1fr;gap:1rem}
+  .sec-head h2{position:static}
+  .findings{grid-template-columns:1fr}
+  .finding + .finding{padding-left:0;border-left:0;border-top:1px solid var(--rule)}
+  .finding{padding:1rem 0}
+  .skills,.edu{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 1.2rem}
+  .top nav{display:none}
+  .index li{grid-template-columns:1fr}
+  .index .tools{text-align:left;white-space:normal}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap top">
+    <a class="who" href="#">Rohit Khilare</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <span class="status">Open to data roles in NJ and NYC</span>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero">
+  <div class="wrap">
+    <h1>I build the numbers a business can trust.</h1>
+    <p class="lede">Data analyst with <strong>4+ years</strong> across B2B SaaS, a Fortune 200 retailer and NYC public-sector operations. I model data in <strong>dbt and SQL</strong>, test it, and turn it into <strong>Power BI and Tableau</strong> reporting that leaders act on. Based in Jersey City.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/RohitK160497/ravenstack-dbt">See my flagship project</a>
+      <a class="btn plain" href="mailto:rohitkhilare16497@gmail.com">Email me</a>
+    </div>
+
+    <div class="pipe-intro">
+      <h2>RavenStack, end to end</h2>
+      <p>Select a step to see what I built and how I checked it.</p>
+    </div>
+    <ol class="pipeline" id="pipeline">
+      <li class="stage"><button class="node" aria-expanded="false" aria-controls="d1" id="n1">
+        <span class="step">Step 1</span><span class="name">Raw SaaS data</span><span class="proof">10 issues found</span>
+      </button></li>
+      <li class="stage"><button class="node" aria-expanded="false" aria-controls="d2" id="n2">
+        <span class="step">Step 2</span><span class="name">dbt models</span><span class="proof">91 tests pass</span>
+      </button></li>
+      <li class="stage"><button class="node" aria-expanded="false" aria-controls="d3" id="n3">
+        <span class="step">Step 3</span><span class="name">DuckDB and Snowflake</span><span class="proof">Identical results</span>
+      </button></li>
+      <li class="stage"><button class="node" aria-expanded="false" aria-controls="d4" id="n4">
+        <span class="step">Step 4</span><span class="name">Tableau and Power BI</span><span class="proof">26 measures verified</span>
+      </button></li>
+      <li class="stage"><button class="node" aria-expanded="false" aria-controls="d5" id="n5">
+        <span class="step">Step 5</span><span class="name">AI assistant</span><span class="proof">80% to 100% accuracy</span>
+      </button></li>
+    </ol>
+    <div class="detail" id="d1" role="region" aria-labelledby="n1">
+      <h3>Five raw CSVs from a synthetic B2B SaaS company</h3>
+      <p>Accounts, subscriptions, feature usage, churn events and support tickets: 33,100 rows. Before modelling anything I profiled the data and documented ten issues, each with how it is handled.</p>
+      <ul>
+        <li>A CRM churn flag marks 22% of accounts as churned, yet all of them are still paying.</li>
+        <li>Plan tier disagrees between files on most subscriptions; usage dates often precede the subscription start.</li>
+      </ul>
+      <a class="go" href="https://github.com/RohitK160497/ravenstack-dbt#data-issues-found-and-how-they-are-handled">Read the data issues</a>
+    </div>
+    <div class="detail" id="d2" role="region" aria-labelledby="n2">
+      <h3>Staging, intermediate and mart models in dbt Core</h3>
+      <p>Twelve models produce monthly MRR movements, subscription and support facts, and an account-health mart. Reconciliation tests caught a real bug: 60 trial-to-paid conversions were being counted as reactivations.</p>
+      <ul>
+        <li>Schema tests plus five custom tests, for example "the MRR bridge balances every month".</li>
+        <li>GitHub Actions rebuilds and tests the whole project on every push.</li>
+      </ul>
+      <a class="go" href="https://github.com/RohitK160497/ravenstack-dbt/tree/main/ravenstack/models">Browse the models</a>
+    </div>
+    <div class="detail" id="d3" role="region" aria-labelledby="n3">
+      <h3>The same code on two warehouses</h3>
+      <p>Cross-database macros let one dbt project build on local DuckDB and on Snowflake, with key-pair authentication, separate loader and transformer roles, and a credit monitor. December 2024 MRR is $10,159,608 on both.</p>
+      <a class="go" href="https://github.com/RohitK160497/ravenstack-dbt#runs-on-duckdb-and-snowflake">How it runs on both</a>
+    </div>
+    <div class="detail" id="d4" role="region" aria-labelledby="n4">
+      <h3>A live Tableau dashboard and a governed Power BI model</h3>
+      <p>Three Tableau Public pages cover revenue, retention and risk. The Power BI semantic model is saved as a PBIP project in git: 26 measures, each with a written definition that matches dbt. A DAX query checks 20 of them against SQL-verified answers, and all 20 match.</p>
+      <a class="go" href="https://public.tableau.com/app/profile/rohit.khilare/viz/RavenStackSaaSRevenueIntelligence/Revenue">Open the dashboard</a>
+    </div>
+    <div class="detail" id="d5" role="region" aria-labelledby="n5">
+      <h3>Does a governed data layer make AI answers more accurate?</h3>
+      <p>I wrote 30 business questions with SQL-verified answers and gave them to the same AI model twice. With raw CSVs it answered 80% correctly; connected to the documented dbt models through MCP, 100%. Neither run invented a number for the three questions the data cannot answer.</p>
+      <a class="go" href="https://github.com/RohitK160497/ravenstack-dbt#ai-evaluation-governed-vs-raw-data-week-5">See the evaluation</a>
+    </div>
+  </div>
+</div>
+
+<section id="work">
+  <div class="wrap sec-head">
+    <h2>Flagship project</h2>
+    <div class="body flag">
+      <h3>RavenStack: SaaS revenue intelligence</h3>
+      <p class="sub">A complete analytics engineering project on subscription data: tested models, revenue and retention analysis, a churn-risk model, dashboards, and a written recommendations report.</p>
+      <figure class="shot">
+        <img src="https://raw.githubusercontent.com/RohitK160497/ravenstack-dbt/main/images/dashboard_revenue.png" alt="Revenue dashboard: month-end MRR rising to $10.16M, an MRR bridge for 2024, and gross MRR churn rising to 1.93% by December 2024" loading="lazy" width="910" height="750">
+        <figcaption>Revenue page of the Tableau Public dashboard.</figcaption>
+      </figure>
+      <div class="findings">
+        <div class="finding"><div class="fig">4.5×</div><p>Rise in monthly gross MRR churn in six months, hidden behind 20% month-over-month growth.</p></div>
+        <div class="finding"><div class="fig">79%</div><p>Share of lost MRR that comes from Enterprise accounts, which an all-account churn average hides.</p></div>
+        <div class="finding"><div class="fig">10 of 15</div><p>Highest-risk accounts by the model look "healthy" under the existing rules, which scored no better than chance.</p></div>
+      </div>
+      <div class="links">
+        <a href="https://github.com/RohitK160497/ravenstack-dbt">Code on GitHub</a>
+        <a href="https://github.com/RohitK160497/ravenstack-dbt/blob/main/REPORT.md">Findings report</a>
+        <a href="https://public.tableau.com/app/profile/rohit.khilare/viz/RavenStackSaaSRevenueIntelligence/Revenue">Live dashboard</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap sec-head">
+    <h2>Experience</h2>
+    <div class="body">
+      <ol class="jobs">
+        <li class="job">
+          <div class="when">Sep 2025 to Apr 2026</div>
+          <h3>Data Analyst, Business and Compliance Operations</h3>
+          <div class="org">Bosie Tech Inc for NYC Public Schools (DOE-DSF), Long Island City, NY</div>
+          <ul>
+            <li>Managed 10+ vendor relationships and 100+ operational tickets a month across active NYC public-school sites, with full regulatory adherence.</li>
+            <li>Delivered weekly project-visibility reports and clearance memos to Borough Directors, consolidated from Velocity and Excel.</li>
+            <li>Standardized vendor requisition workflows through root-cause analysis, cutting ticket resolution time.</li>
+          </ul>
+        </li>
+        <li class="job">
+          <div class="when">May 2024 to Jul 2024</div>
+          <h3>IT Business Planning Intern, Finance and Operations</h3>
+          <div class="org">Dollar General (Fortune 200), Goodlettsville, TN</div>
+          <ul>
+            <li>Built Power BI reports on total cost of ownership across IT sub-towers, apps and services, with year-over-year change.</li>
+            <li>Replaced a manual Finance and IT reconciliation with depreciation scheduling reports in Apptio.</li>
+            <li>Mapped Azure billing to the FOCUS standard and recommended it as the default for cloud-cost reporting.</li>
+          </ul>
+        </li>
+        <li class="job">
+          <div class="when">Mar 2020 to Jul 2023</div>
+          <h3>Business Development Analyst</h3>
+          <div class="org">Compliancetrack Pvt Ltd (B2B SaaS), Mumbai</div>
+          <ul>
+            <li>Analyzed product usage for a 650+ client base in SQL and Power BI to flag churn risk and upsell candidates.</li>
+            <li>Built the renewal-risk view used in quarterly business reviews; enterprise retention improved about 22% year over year.</li>
+            <li>Found about 12 upsell opportunities during a downturn, contributing about $36K in new revenue.</li>
+            <li>Automated daily reporting on 60+ compliance transactions with SQL pipelines.</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="more">
+  <div class="wrap sec-head">
+    <h2>Other projects</h2>
+    <div class="body">
+      <ul class="index">
+        <li><a href="https://github.com/RohitK160497/Customer-Onboarding-Process-Optimization-Revenue-Impact-Forecast"><h3>SaaS onboarding funnel and revenue forecast</h3><p>Found conversion drop-offs and churn-risk segments across activation stages for 200 simulated clients.</p></a><span class="tools">Python, SQL</span></li>
+        <li><a href="https://github.com/RohitK160497/Retail-inventory-stockouts-overstock"><h3>Retail stockouts and overstock</h3><p>90-day SARIMAX demand forecast and a Streamlit tracker that flags stockout triggers and overstock cost by SKU category.</p></a><span class="tools">Python, Streamlit</span></li>
+        <li><a href="https://github.com/RohitK160497/Financial-Variance-Analysis-for-Actuals-vs-Budget"><h3>Actuals vs budget variance analysis</h3><p>Variance framework across cost centers that flags over and underspend and traces root causes.</p></a><span class="tools">Excel, Power BI</span></li>
+        <li><a href="https://github.com/RohitK160497/Customer-Lifetime-Value-CLV-Optimization"><h3>Customer lifetime value by segment</h3><p>Modeled lifetime value across segments to find high-value cohorts and target retention.</p></a><span class="tools">Python</span></li>
+      </ul>
+      <p style="margin-top:1.2rem"><a href="https://github.com/RohitK160497">All projects on GitHub</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap sec-head">
+    <h2>Skills</h2>
+    <div class="body">
+      <div class="skills">
+        <div><h3>Modelling and engineering</h3><p>SQL, dbt Core, DuckDB, Snowflake, Git, GitHub Actions. Used throughout RavenStack.</p></div>
+        <div><h3>BI and reporting</h3><p>Power BI (DAX, semantic models, PBIP), Tableau, advanced Excel. Used at Dollar General, Compliancetrack and in RavenStack.</p></div>
+        <div><h3>Analysis</h3><p>Python (pandas, scikit-learn, statsmodels): cohort retention, churn modelling, forecasting, A/B test design.</p></div>
+        <div><h3>Business operations</h3><p>KPI design, MRR and churn metrics, vendor and compliance operations, Salesforce, HubSpot, Apptio, Azure billing.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap sec-head">
+    <h2>Education</h2>
+    <div class="body">
+      <div class="edu">
+        <div><h3>Stevens Institute of Technology</h3><p>M.Eng. Engineering Management, business operations concentration. 2023 to 2025, GPA 3.75.</p></div>
+        <div><h3>University of Mumbai</h3><p>B.E. Electronics and Telecommunication. 2015 to 2019, GPA 3.57.</p></div>
+      </div>
+      <p class="certs"><strong>Certifications:</strong> dbt Fundamentals (dbt Labs), Advanced Power BI, FinOps Fundamentals, Google Analytics, EPA AHERA, OSHA 10-Hour.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap sec-head">
+    <h2>Contact</h2>
+    <div class="body">
+      <p>I am looking for data analyst, BI and analytics engineering roles in New Jersey and New York, onsite or hybrid. The fastest way to reach me is email.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:rohitkhilare16497@gmail.com">rohitkhilare16497@gmail.com</a>
+        <a class="btn plain" href="https://linkedin.com/in/rohitkhilare">LinkedIn</a>
+        <a class="btn plain" href="https://github.com/RohitK160497">GitHub</a>
+        <a class="btn plain" href="tel:+15519986637">(551) 998-6637</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">Rohit Khilare, 2026. Hand-built in HTML, CSS and a little JavaScript.</div></footer>
+
+<script>
+(function(){
+  const nodes=[...document.querySelectorAll('#pipeline .node')];
+  function show(btn){
+    nodes.forEach(n=>{
+      const open=n===btn && n.getAttribute('aria-expanded')!=='true';
+      n.setAttribute('aria-expanded',open?'true':'false');
+      document.getElementById(n.getAttribute('aria-controls')).classList.toggle('open',open);
+    });
+  }
+  nodes.forEach(n=>n.addEventListener('click',()=>show(n)));
+  show(nodes[4]);
+})();
+</script>
+</body>
+</html>
