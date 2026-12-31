@@ -1,1 +1,607 @@
-
+{
+  "projects": [
+    {
+      "id": "ravenstack",
+      "featured": true,
+      "title": "RavenStack: SaaS revenue intelligence",
+      "area": "Analytics engineering",
+      "categories": [
+        "ae",
+        "saas"
+      ],
+      "description": "An end-to-end SaaS analytics platform: raw CSVs cleaned and modelled in dbt, tested, run on DuckDB and Snowflake, and served to Tableau, Power BI and an AI assistant.",
+      "results": [
+        {
+          "value": "$10.16M",
+          "label": "MRR modelled"
+        },
+        {
+          "value": "91",
+          "label": "tests passing"
+        },
+        {
+          "value": "80% → 100%",
+          "label": "AI accuracy with governance"
+        }
+      ],
+      "skills": [
+        {
+          "name": "dbt",
+          "detail": "12 models, 91 tests"
+        },
+        {
+          "name": "Snowflake",
+          "detail": "Same results as DuckDB"
+        },
+        {
+          "name": "Power BI",
+          "detail": "26 governed measures"
+        },
+        {
+          "name": "MCP + AI eval",
+          "detail": "30 verified questions"
+        }
+      ],
+      "tools": [
+        "dbt",
+        "SQL",
+        "DuckDB",
+        "Snowflake",
+        "Python",
+        "Tableau",
+        "Power BI",
+        "GitHub Actions"
+      ],
+      "also": "Also: SQL, DuckDB, Tableau, Python, GitHub Actions",
+      "code_url": "https://github.com/RohitK160497/ravenstack-dbt",
+      "live_url": "https://public.tableau.com/app/profile/rohit.khilare/viz/RavenStackSaaSRevenueIntelligence/Revenue",
+      "picture": "mrr",
+      "picture_caption": "Real MRR from my dbt models",
+      "colors": [
+        "#365C79",
+        "#17324D"
+      ]
+    },
+    {
+      "id": "cloudpulse",
+      "featured": true,
+      "title": "CloudPulse: cloud cost intelligence",
+      "area": "FinOps and analytics engineering",
+      "categories": [
+        "ae",
+        "fin"
+      ],
+      "description": "Anonymized real cloud billing in the FOCUS standard, modelled and tested in dbt: who owns the spend, which hours spiked, and where to save. Built on what I did at Dollar General, mapping Azure billing to FOCUS.",
+      "results": [
+        {
+          "value": "$966",
+          "label": "possible monthly saving"
+        },
+        {
+          "value": "17",
+          "label": "AWS cost anomalies"
+        },
+        {
+          "value": "42",
+          "label": "dbt checks passing"
+        }
+      ],
+      "skills": [
+        {
+          "name": "dbt",
+          "detail": "10 models, 42 checks"
+        },
+        {
+          "name": "FOCUS",
+          "detail": "FinOps billing standard"
+        },
+        {
+          "name": "Anomaly detection",
+          "detail": "Tested with planted spikes"
+        },
+        {
+          "name": "Streamlit",
+          "detail": "Live dashboard"
+        }
+      ],
+      "tools": [
+        "dbt",
+        "SQL",
+        "DuckDB",
+        "Python",
+        "Streamlit",
+        "FOCUS",
+        "KPI design"
+      ],
+      "also": "Also: SQL, DuckDB, Python, Altair",
+      "code_url": "https://github.com/RohitK160497/cloudpulse",
+      "live_url": "https://cloudpulse-fazzfu9b2vh2sslnxs29ad.streamlit.app/",
+      "picture": "anomaly",
+      "colors": [
+        "#4E6A86",
+        "#2F4760"
+      ]
+    },
+    {
+      "id": "stockout",
+      "featured": true,
+      "title": "Retail stockouts and overstock",
+      "area": "Forecasting",
+      "categories": [
+        "fc"
+      ],
+      "description": "A 90-day demand forecast and an inventory tracker that warn a retailer before shelves go empty and show where excess stock ties up cash.",
+      "results": [
+        {
+          "value": "~60%",
+          "label": "stockout triggers flagged"
+        },
+        {
+          "value": "~$300K",
+          "label": "overstock cost exposed"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Python",
+          "detail": "Data prep and modelling"
+        },
+        {
+          "name": "SARIMAX",
+          "detail": "90-day forecast"
+        },
+        {
+          "name": "Streamlit",
+          "detail": "Inventory tracker app"
+        },
+        {
+          "name": "Inventory KPIs",
+          "detail": "Stockout and carrying cost"
+        }
+      ],
+      "tools": [
+        "Python",
+        "SARIMAX",
+        "Streamlit",
+        "Time series",
+        "KPI design"
+      ],
+      "code_url": "https://github.com/RohitK160497/Retail-inventory-stockouts-overstock",
+      "picture": "shelf",
+      "colors": [
+        "#B56345",
+        "#87432F"
+      ]
+    },
+    {
+      "id": "variance",
+      "featured": true,
+      "title": "Actuals vs budget variance analysis",
+      "area": "Finance",
+      "categories": [
+        "fin"
+      ],
+      "description": "A variance framework across cost centers that flags over and underspend, traces the root cause and puts it in front of leadership in one report.",
+      "skills": [
+        {
+          "name": "Excel",
+          "detail": "Variance model"
+        },
+        {
+          "name": "Power BI",
+          "detail": "Leadership report"
+        },
+        {
+          "name": "FP&A",
+          "detail": "Root-cause analysis"
+        },
+        {
+          "name": "Cost centers",
+          "detail": "Over and underspend"
+        }
+      ],
+      "tools": [
+        "Excel",
+        "Power BI"
+      ],
+      "code_url": "https://github.com/RohitK160497/Financial-Variance-Analysis-for-Actuals-vs-Budget",
+      "picture": "variance",
+      "colors": [
+        "#367C78",
+        "#245E59"
+      ]
+    },
+    {
+      "id": "onboard",
+      "featured": false,
+      "title": "SaaS onboarding funnel and revenue forecast",
+      "area": "SaaS and revenue",
+      "categories": [
+        "saas"
+      ],
+      "description": "Mapped an onboarding funnel for 200 simulated clients to find where they drop off and which segments are at risk of churning.",
+      "results": [
+        {
+          "value": "~24%",
+          "label": "activation lift"
+        },
+        {
+          "value": "~1.8 days",
+          "label": "faster onboarding"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Python",
+          "detail": "Funnel and cohort analysis"
+        },
+        {
+          "name": "SQL",
+          "detail": "Stage conversion queries"
+        },
+        {
+          "name": "Churn risk",
+          "detail": "At-risk segments"
+        },
+        {
+          "name": "Revenue forecast",
+          "detail": "Impact of the fixes"
+        }
+      ],
+      "tools": [
+        "Python",
+        "SQL",
+        "KPI design"
+      ],
+      "code_url": "https://github.com/RohitK160497/Customer-Onboarding-Process-Optimization-Revenue-Impact-Forecast",
+      "picture": "funnel"
+    },
+    {
+      "id": "clv",
+      "featured": false,
+      "title": "Customer lifetime value by segment",
+      "area": "SaaS and revenue",
+      "categories": [
+        "saas"
+      ],
+      "description": "Estimated lifetime value across customer segments to find the most valuable cohorts and point retention spend at them.",
+      "skills": [
+        {
+          "name": "Python",
+          "detail": "Lifetime value model"
+        },
+        {
+          "name": "Segmentation",
+          "detail": "High-value cohorts"
+        },
+        {
+          "name": "Retention",
+          "detail": "Where to spend"
+        },
+        {
+          "name": "CLV metrics",
+          "detail": "Value per customer"
+        }
+      ],
+      "tools": [
+        "Python",
+        "KPI design"
+      ],
+      "code_url": "https://github.com/RohitK160497/Customer-Lifetime-Value-CLV-Optimization",
+      "picture": "clv"
+    },
+    {
+      "id": "games",
+      "featured": false,
+      "title": "Game feedback sentiment analysis",
+      "area": "BI and NLP",
+      "categories": [
+        "bi"
+      ],
+      "description": "Player reviews scored for sentiment with NLP, then turned into Power BI views of what players love, what frustrates them and how that changes.",
+      "skills": [
+        {
+          "name": "Python",
+          "detail": "Text cleaning"
+        },
+        {
+          "name": "NLP",
+          "detail": "Sentiment scoring"
+        },
+        {
+          "name": "Power BI",
+          "detail": "Sentiment trends"
+        },
+        {
+          "name": "Themes",
+          "detail": "Pain points and drivers"
+        }
+      ],
+      "tools": [
+        "Python",
+        "NLP",
+        "Power BI"
+      ],
+      "code_url": "https://github.com/RohitK160497/Games-Feedback-Analysis-using-Python-and-Power-BI",
+      "picture": "bubbles",
+      "colors": [
+        "#746481",
+        "#59476D"
+      ]
+    },
+    {
+      "id": "walmart",
+      "featured": false,
+      "title": "Walmart weekly sales forecast for 2024",
+      "area": "Forecasting",
+      "categories": [
+        "fc"
+      ],
+      "description": "Forecast store sales for 2024 using seasonality, holidays and store-level factors.",
+      "skills": [
+        {
+          "name": "Python",
+          "detail": "Feature engineering"
+        },
+        {
+          "name": "Machine learning",
+          "detail": "Sales model"
+        },
+        {
+          "name": "Time series",
+          "detail": "Seasonality and holidays"
+        },
+        {
+          "name": "Store level",
+          "detail": "Factors by store"
+        }
+      ],
+      "tools": [
+        "Python",
+        "Machine learning",
+        "Time series"
+      ],
+      "code_url": "https://github.com/RohitK160497/Wallmart-Sales-Forecasting-for-year-2024",
+      "picture": "forecast"
+    },
+    {
+      "id": "weekly",
+      "featured": false,
+      "title": "Weekly sales prediction with ML",
+      "area": "Forecasting",
+      "categories": [
+        "fc"
+      ],
+      "description": "Compared regression and ensemble models for weekly sales and picked the winner on RMSE and MAE across validation sets.",
+      "skills": [
+        {
+          "name": "Python",
+          "detail": "Model pipeline"
+        },
+        {
+          "name": "scikit-learn",
+          "detail": "Regression and ensembles"
+        },
+        {
+          "name": "Evaluation",
+          "detail": "RMSE and MAE"
+        },
+        {
+          "name": "Validation",
+          "detail": "Held-out sets"
+        }
+      ],
+      "tools": [
+        "Python",
+        "scikit-learn",
+        "Machine learning"
+      ],
+      "code_url": "https://github.com/RohitK160497/Weekly-Sales-Prediction-using-ML",
+      "picture": "models"
+    },
+    {
+      "id": "cvs",
+      "featured": false,
+      "title": "Pharmacy data model",
+      "area": "Data modeling",
+      "categories": [
+        "dm"
+      ],
+      "description": "Designed a relational model for patient, prescription and inventory data so it can be queried and reported on efficiently.",
+      "skills": [
+        {
+          "name": "SQL",
+          "detail": "Schema and queries"
+        },
+        {
+          "name": "ER design",
+          "detail": "Tables and keys"
+        },
+        {
+          "name": "Data modeling",
+          "detail": "Normalized structure"
+        },
+        {
+          "name": "Reporting",
+          "detail": "Query-ready tables"
+        }
+      ],
+      "tools": [
+        "SQL",
+        "Data modeling"
+      ],
+      "code_url": "https://github.com/RohitK160497/CVS-Data-Modelling-and-Management",
+      "picture": "erd"
+    },
+    {
+      "id": "deloitte",
+      "featured": false,
+      "title": "Factory analytics and pay equity (Deloitte simulation)",
+      "area": "Job simulation",
+      "categories": [
+        "sim"
+      ],
+      "description": "Examined factory performance and compensation across workforce segments to flag pay gaps and efficiency issues.",
+      "skills": [
+        {
+          "name": "Python",
+          "detail": "Workforce analysis"
+        },
+        {
+          "name": "Excel",
+          "detail": "Compensation review"
+        },
+        {
+          "name": "Pay equity",
+          "detail": "Gaps by segment"
+        },
+        {
+          "name": "Operations",
+          "detail": "Factory efficiency"
+        }
+      ],
+      "tools": [
+        "Python",
+        "Excel"
+      ],
+      "code_url": "https://github.com/RohitK160497/Deloitte-Global-Factory-Analytics-Compensation-Equity",
+      "picture": "paygap"
+    },
+    {
+      "id": "accenture",
+      "featured": false,
+      "title": "Content performance analysis (Accenture simulation)",
+      "area": "Job simulation",
+      "categories": [
+        "sim"
+      ],
+      "description": "Cleaned and modelled client data, found which content categories perform best and presented it as a short visual story.",
+      "skills": [
+        {
+          "name": "Python",
+          "detail": "Data cleaning"
+        },
+        {
+          "name": "Data modeling",
+          "detail": "Joined client tables"
+        },
+        {
+          "name": "Storytelling",
+          "detail": "Client presentation"
+        },
+        {
+          "name": "Ranking",
+          "detail": "Top categories"
+        }
+      ],
+      "tools": [
+        "Python",
+        "Data cleaning",
+        "Data modeling"
+      ],
+      "code_url": "https://github.com/RohitK160497/Accenture-Data-Analytics-and-Visualization",
+      "picture": "rank"
+    },
+    {
+      "id": "vensim",
+      "featured": false,
+      "title": "Consumer behavior and retail supply chains",
+      "area": "Simulation",
+      "categories": [
+        "sim"
+      ],
+      "description": "A system dynamics model of how a shift in demand travels up a supply chain, showing bullwhip risk and the inventory policies that calm it.",
+      "skills": [
+        {
+          "name": "Vensim",
+          "detail": "Stock and flow model"
+        },
+        {
+          "name": "System dynamics",
+          "detail": "Feedback loops"
+        },
+        {
+          "name": "Supply chain",
+          "detail": "Bullwhip effect"
+        },
+        {
+          "name": "Policy tests",
+          "detail": "Inventory levers"
+        }
+      ],
+      "tools": [
+        "Vensim",
+        "System dynamics"
+      ],
+      "code_url": "https://github.com/RohitK160497/Impact-of-Consumer-Behaviour-on-Retail-Supply-Chains-usine-Vensim-Model",
+      "picture": "bullwhip"
+    },
+    {
+      "id": "googl",
+      "featured": false,
+      "title": "A decade of Google stock, 2015 to 2024",
+      "area": "Finance",
+      "categories": [
+        "fin"
+      ],
+      "description": "Price volatility, volume trends and moving averages, and the market events behind the big moves.",
+      "skills": [
+        {
+          "name": "Python",
+          "detail": "Market data analysis"
+        },
+        {
+          "name": "pandas",
+          "detail": "Rolling metrics"
+        },
+        {
+          "name": "Volatility",
+          "detail": "Risk over time"
+        },
+        {
+          "name": "Moving averages",
+          "detail": "Trend signals"
+        }
+      ],
+      "tools": [
+        "Python",
+        "pandas"
+      ],
+      "code_url": "https://github.com/RohitK160497/A-Decade-of-Google-Stock-Performance-Price-Volatility-and-Volume-Trends-2015-2024-",
+      "picture": "candles"
+    },
+    {
+      "id": "amzn",
+      "featured": false,
+      "title": "S&P 500 and Amazon price correlation",
+      "area": "Finance",
+      "categories": [
+        "fin"
+      ],
+      "description": "Measured how closely Amazon stock moves with the S&P 500 and where its volatility breaks away from the market.",
+      "skills": [
+        {
+          "name": "Python",
+          "detail": "Return series"
+        },
+        {
+          "name": "Correlation",
+          "detail": "Stock vs index"
+        },
+        {
+          "name": "Volatility",
+          "detail": "Where they diverge"
+        },
+        {
+          "name": "Market data",
+          "detail": "Daily prices"
+        }
+      ],
+      "tools": [
+        "Python"
+      ],
+      "code_url": "https://github.com/RohitK160497/Correlation-Between-S-P-500-and-Amazon-AMZN-Equity-Price",
+      "picture": "corr"
+    }
+  ]
+}
