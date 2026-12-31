@@ -69,7 +69,8 @@
       "area": "FinOps and analytics engineering",
       "categories": [
         "ae",
-        "fin"
+        "fin",
+        "finops" 
       ],
       "description": "Anonymized real cloud billing in the FOCUS standard, modelled and tested in dbt: who owns the spend, which hours spiked, and where to save. Built on what I did at Dollar General, mapping Azure billing to FOCUS.",
       "results": [
